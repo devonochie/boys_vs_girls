@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game control</title>
+<style>
+body{font-family:Arial;max-width:360px;margin:40px auto;padding:0 16px}
+input,button{font-size:18px;padding:12px;margin:6px 0;width:100%;box-sizing:border-box}
+</style>
+<h2>TikTok connection</h2>
+<input id="u" placeholder="TikTok username">
+<button id="c">Connect</button>
+<button id="d">Disconnect</button>
+<p id="s"></p>
+<script>
+const post = url => fetch(url, { method: 'POST', headers: { 'x-game': '1' } });
+c.onclick = () => u.value.trim() && post('/connect?user=' + encodeURIComponent(u.value.trim()));
+d.onclick = () => post('/disconnect');
+let filled = false;
+async function refresh() {
+  try {
+    const r = await (await fetch('/status')).json();
+    s.textContent = r.status;
+    if (!filled) { u.value = r.user; filled = true; }
+  } catch (e) { s.textContent = 'Server is not running'; }
+}
+refresh(); setInterval(refresh, 1500);
+</script>

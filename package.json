@@ -1,0 +1,7 @@
+{
+  "name": "girls-vs-boys",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "dotenv": "^16.4.5", "express": "^4.21.2", "tiktok-live-connector": "2.6.0" }
+}
