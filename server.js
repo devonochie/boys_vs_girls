@@ -7,6 +7,18 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 let pages = [];
 
+// On Render the control page and its buttons need a password. The game page stays open.
+const ON_RENDER = !!process.env.RENDER;
+const PASSWORD = process.env.CONTROL_PASSWORD || '';
+app.use((req, res, next) => {
+  if (!['/control.html', '/status', '/connect', '/disconnect'].includes(req.path.toLowerCase().replace(/\/$/, ''))) return next();
+  if (!ON_RENDER && !PASSWORD) return next();
+  if (!PASSWORD) return res.status(503).send('Set CONTROL_PASSWORD in Render > Environment.');
+  const given = Buffer.from((req.headers.authorization || '').split(' ')[1] || '', 'base64').toString();
+  if (given.slice(given.indexOf(':') + 1) === PASSWORD) return next();
+  res.set('WWW-Authenticate', 'Basic realm="Game control"').status(401).send('Password needed');
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', (req, res) => res.redirect('/game.html'));
 app.get('/events', (req, res) => {
@@ -33,7 +45,7 @@ app.post('/connect', guard, (req, res) => {
 });
 app.post('/disconnect', guard, (req, res) => { disconnect(); res.json({ status }); });
 
-app.listen(PORT, '127.0.0.1', () => {
+app.listen(PORT, ON_RENDER ? '0.0.0.0' : '127.0.0.1', () => {
   console.log(`Control page: http://localhost:${PORT}/control.html`);
   console.log(`Game page:    http://localhost:${PORT}/game.html`);
 });
