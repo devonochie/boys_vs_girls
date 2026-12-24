@@ -227,6 +227,8 @@ function draw() {
     box(12, 260 + i * 42, 300, 36, f.side === 'g' ? '#e0147fbb' : '#0873e0bb');
     text(f.label.slice(0, 30), 22, 279 + i * 42, 16, '#fff', 'left');
   });
+  box(70, 205, 400, 36, '#14062bdd');
+  text('Type GIRL or BOY to push your team!', 270, 224, 18, '#fff');
   requestAnimationFrame(draw);
 }
 
