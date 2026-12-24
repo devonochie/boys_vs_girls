@@ -238,7 +238,7 @@ new EventSource('/events').onmessage = m => {
     const words = String(e.comment).toLowerCase().split(/[^a-z]+/);
     const girl = words.some(w => ['g', 'girl', 'girls'].includes(w));
     const boy = words.some(w => ['b', 'boy', 'boys'].includes(w));
-    if (girl !== boy) add(girl ? 'g' : 'b', 2, `${e.name}: ${girl ? 'GIRLS' : 'BOYS'}!`);
+    if (girl !== boy) add(girl ? 'g' : 'b', 2);
   }
   if (e.type === 'gift') {
     const name = String(e.giftName).toLowerCase();
